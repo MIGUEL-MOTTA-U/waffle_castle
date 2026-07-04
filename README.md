@@ -34,7 +34,21 @@ Tras cambiar `.env` hay que reiniciar el dev server.
 pnpm install     # instalar dependencias
 pnpm dev         # dev server en http://localhost:5173
 pnpm build       # compilación de producción (incluye chequeo de TypeScript)
+pnpm test        # ejecutar la suite de tests una vez
+pnpm test:watch  # tests en modo watch
+pnpm coverage    # tests con reporte de cobertura (umbral mínimo: 85 %)
 ```
+
+## Tests
+
+La suite usa **Vitest** + **Testing Library** sobre jsdom. Todas las
+llamadas HTTP están mockeadas (se reemplaza el módulo `src/api/client`
+o el `fetch` global), de modo que los tests no requieren backend ni
+dejan procesos corriendo: los intervalos de auto-refresco usan
+temporizadores falsos que se restauran al final de cada test y los
+componentes se desmontan automáticamente. La cobertura se exige
+mediante umbrales del 85 % en líneas, ramas, funciones y sentencias
+(configurados en `vitest.config.ts`).
 
 ## Vistas
 
